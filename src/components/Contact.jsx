@@ -52,19 +52,20 @@ const Contact = () => {
     <section id="contact" className="contact-section section-py">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">06 / Contact</span>
-          <h2 className="section-title">Let’s work together</h2>
+          <span className="section-tag">06 / TRADE</span>
+          <h2 className="section-title">Open a trade</h2>
           <p className="section-subtitle">
-            Have a project, an internship opportunity or a question? Reach out and I’ll get back to you.
+            Have a project, an internship opportunity or a question? Open a trade and I’ll get back to you.
           </p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-info">
-            <h3 className="contact-info-title">Contact information</h3>
+            <h3 className="contact-info-title">SERVER DETAILS</h3>
             <p className="contact-info-sub">
-              Prefer email? These are the best ways to reach me.
+              Prefer email? These are the best channels to reach me.
             </p>
+            <p className="server-ping"><span className="ping-dot" aria-hidden="true" /> PING: REPLY WITHIN 24H</p>
 
             <ul className="contact-channels">
               <li className="contact-channel">
@@ -114,6 +115,7 @@ const Contact = () => {
           </div>
 
           <div className="contact-form-wrapper">
+            <p className="command-label">COMMAND BLOCK / / MESSAGE</p>
             {status && (
               <div className={`form-feedback ${status.type}`} role="status">
                 <span>{status.text}</span>
@@ -185,12 +187,12 @@ const Contact = () => {
               </div>
 
               <button type="submit" className="btn btn-primary form-submit">
-                <span>Compose Email</span>
+                <span>SEND MESSAGE</span>
                 <Send size={18} aria-hidden="true" />
               </button>
 
               <p className="form-note">
-                This opens your email app with the message prefilled. Nothing is stored on this site.
+                Executes in your email app with the message prefilled. Nothing is stored on this site.
               </p>
             </form>
           </div>

@@ -15,8 +15,9 @@ const Footer = () => {
               <span className="footer-logo-mark" aria-hidden="true">SC</span>
               <span>Sandesh Chougala</span>
             </a>
+            <p className="footer-world-label">WORLD BORDER · CHUNK LOADED</p>
             <p className="footer-bio">
-              Full-stack developer with a B.Tech in AI &amp; Data Science, focused on building reliable, accessible web applications.
+              Full-stack developer with a Diploma in CSE and B.Tech in AI &amp; Data Science, focused on building reliable, accessible web applications.
             </p>
           </div>
 
@@ -72,7 +73,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Sandesh Chougala. All rights reserved.</p>
-          <p className="footer-tech-note">Built with React & Custom CSS</p>
+          <p className="footer-tech-note">CRAFTED WITH REACT + CSS</p>
         </div>
       </div>
     </footer>

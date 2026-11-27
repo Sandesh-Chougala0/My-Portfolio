@@ -1,17 +1,7 @@
-import { Trophy, Award, ShieldCheck, ExternalLink } from 'lucide-react';
+import { Award, ShieldCheck, ExternalLink } from 'lucide-react';
 import './Certifications.css';
 
 const certifications = [
-  {
-    id: 1,
-    title: '1st Prize - Project Exhibition',
-    issuer: 'TECHNOVISION-25 @ Hirasugar Institute of Technology',
-    period: '2025',
-    type: 'award',
-    description: 'Secured First Prize in the state-level Project Exhibition competition for building an innovative, full-stack software application solving real-world challenges.',
-    tags: ['Full Stack Development', 'Software Innovation', 'Pitch & Presentation'],
-    verifyUrl: 'https://github.com/Sandesh-Chougala0',
-  },
   {
     id: 2,
     title: 'CODE BHARAT 2025 Hackathon',
@@ -35,13 +25,11 @@ const certifications = [
 ];
 
 const typeIcons = {
-  award: <Trophy size={20} />,
   hackathon: <Award size={20} />,
   certificate: <ShieldCheck size={20} />,
 };
 
 const typeLabels = {
-  award: 'Award',
   hackathon: 'Hackathon',
   certificate: 'Certification',
 };
@@ -51,16 +39,16 @@ const Certifications = () => {
     <section id="certifications" className="certifications-section section-py">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">05 / Achievements</span>
-          <h2 className="section-title">Certifications &amp; achievements</h2>
+          <span className="section-tag">05 / ADVANCEMENTS</span>
+          <h2 className="section-title">Achievements unlocked</h2>
           <p className="section-subtitle">
-            Recognition, hackathons and certifications that back up the work above.
+            Advancements earned through competitions, hackathons and certifications.
           </p>
         </div>
 
         <div className="certifications-grid">
           {certifications.map((cert) => (
-            <article key={cert.id} className="cert-card">
+            <article key={cert.id} className={`cert-card cert-${cert.type}`}>
               <div className="cert-header">
                 <span className="cert-type">
                   {typeIcons[cert.type]}
@@ -69,24 +57,25 @@ const Certifications = () => {
                 <span className="cert-year">{cert.period}</span>
               </div>
 
+              <p className="cert-unlocked">ADVANCEMENT UNLOCKED</p>
               <h3 className="cert-title">{cert.title}</h3>
               <p className="cert-issuer">{cert.issuer}</p>
               <p className="cert-desc">{cert.description}</p>
 
-              <ul className="cert-tags">
-                {cert.tags.map((tag, idx) => (
-                  <li key={idx} className="cert-tag">{tag}</li>
+              <ul className="cert-tags" aria-label="Details">
+                {cert.tags.map((tag) => (
+                  <li key={tag} className="cert-tag">{tag}</li>
                 ))}
               </ul>
 
-              <a 
-                href={cert.verifyUrl} 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="cert-link"
               >
-                <span>View on GitHub</span>
-                <ExternalLink size={14} />
+                <span>VIEW PROOF</span>
+                <ExternalLink size={14} aria-hidden="true" />
               </a>
             </article>
           ))}

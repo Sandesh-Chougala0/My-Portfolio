@@ -1,4 +1,4 @@
-import { Github, ArrowUpRight } from 'lucide-react';
+import { Github, ArrowUpRight, Boxes } from 'lucide-react';
 import './Projects.css';
 
 const projects = [
@@ -41,25 +41,42 @@ const Projects = () => {
     <section id="projects" className="projects-section section-py">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">03 / Projects</span>
-          <h2 className="section-title">Selected work</h2>
+          <span className="section-tag">03 / CRAFTED BUILDS</span>
+          <h2 className="section-title">Selected builds</h2>
           <p className="section-subtitle">
-            A concise overview of what I’ve built, the problems each project solves, and the technologies behind it.
+            Each build below shows what was crafted, the problem it solves, and the materials used.
           </p>
+        </div>
+
+        <div className="crafting-banner">
+          <div className="crafting-grid" aria-hidden="true">
+            {Array.from({ length: 9 }).map((_, index) => (
+              <span key={index} className="crafting-cell" />
+            ))}
+          </div>
+          <div className="crafting-copy">
+            <span className="crafting-label">WORKBENCH</span>
+            <p>React, Node.js and a lot of debugging went into these builds. Open any recipe to see the source.</p>
+          </div>
+          <span className="crafting-arrow" aria-hidden="true">→</span>
         </div>
 
         <div className="projects-grid">
           {projects.map((project) => (
             <article key={project.id} className="project-card">
               <div className="project-card-top">
+                <span className="project-recipe">
+                  <Boxes size={16} aria-hidden="true" />
+                  RECIPE #{String(project.id).padStart(2, '0')}
+                </span>
                 <span className="project-category">{project.category}</span>
-                <span className="project-index">{String(project.id).padStart(2, '0')}</span>
               </div>
 
               <div className="project-body">
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-summary">{project.description}</p>
 
+                <span className="materials-label">MATERIALS</span>
                 <div className="project-tech-tags" aria-label="Technologies used">
                   {project.technologies.map((tech) => (
                     <span key={tech} className="tech-tag">{tech}</span>
@@ -75,7 +92,7 @@ const Projects = () => {
                   className="project-link-btn"
                 >
                   <Github size={16} aria-hidden="true" />
-                  <span>View on GitHub</span>
+                  <span>VIEW SOURCE</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>

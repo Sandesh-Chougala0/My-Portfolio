@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b0d10"/>
-  <rect x="5" y="5" width="54" height="54" rx="11" fill="none" stroke="#4d9dff" stroke-width="2"/>
-  <text x="32" y="41" text-anchor="middle" font-family="monospace" font-size="25" font-weight="700" fill="#4d9dff">SC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect width="64" height="64" fill="#10160f"/>
+  <rect x="4" y="4" width="56" height="56" fill="#3b4b30"/>
+  <rect x="8" y="8" width="48" height="48" fill="#1c251b"/>
+  <rect x="8" y="8" width="48" height="8" fill="#8bd150"/>
+  <rect x="8" y="48" width="48" height="8" fill="#a57e51"/>
+  <text x="32" y="41" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#a6e56c">SC</text>
 </svg>
