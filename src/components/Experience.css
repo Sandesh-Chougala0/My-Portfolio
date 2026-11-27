@@ -1,133 +1,93 @@
-/* ==========================================================================
-   Experience & Journey Section Styles
-   ========================================================================== */
-
 .experience-section {
-  position: relative;
+  background: transparent;
 }
 
-.timeline-container {
+.timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 1rem 0;
+  padding-left: 1.5rem;
 }
 
-/* Center vertical line */
-.timeline-line {
+.timeline::before {
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 24px;
-  width: 2px;
-  background: linear-gradient(180deg, 
-    var(--cyan) 0%, 
-    var(--primary) 50%, 
-    rgba(99, 102, 241, 0.1) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .timeline-line {
-    left: 50%;
-    transform: translateX(-50%);
-  }
+  left: 7px;
+  width: 1px;
+  background: var(--border);
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .timeline-item:last-child {
-  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
-/* Icon / Marker */
 .timeline-marker {
   position: absolute;
+  left: -1.5rem;
   top: 0;
-  left: 10px;
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--bg-main);
-  border: 2px solid var(--primary);
+  background: var(--bg);
+  border: 2px solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5;
-  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
-  color: #ffffff;
+  color: var(--accent);
+  z-index: 1;
 }
 
-@media (min-width: 768px) {
-  .timeline-marker {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
-/* Timeline Card */
 .timeline-card {
-  margin-left: 55px;
-  padding: 1.75rem;
   background: var(--bg-card);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(16px);
-  transition: all var(--transition-normal);
+  padding: 1.5rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .timeline-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary-light);
-  box-shadow: var(--shadow-lg), var(--glow-primary);
-  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
 }
 
-@media (min-width: 768px) {
-  .timeline-item.odd .timeline-card {
-    margin-left: 0;
-    margin-right: calc(50% + 30px);
-  }
-
-  .timeline-item.even .timeline-card {
-    margin-left: calc(50% + 30px);
-    margin-right: 0;
-  }
-}
-
-.timeline-card-header {
+.timeline-header {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
-.timeline-period-badge {
+.timeline-period {
   font-size: 0.75rem;
   font-family: var(--font-mono);
-  color: var(--cyan-light);
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-muted);
+  border: 1px solid rgba(0, 122, 255, 0.2);
   padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   display: inline-block;
   width: fit-content;
-  margin-bottom: 0.25rem;
 }
 
 .timeline-role {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
 }
 
 .timeline-org {
-  font-size: 0.925rem;
-  font-weight: 600;
-  color: var(--primary-light);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .timeline-desc {
@@ -137,17 +97,40 @@
   margin-bottom: 1rem;
 }
 
-.timeline-skills-list {
+.timeline-skills {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.timeline-skill-tag {
-  font-size: 0.75rem;
+.timeline-skill {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
   padding: 0.2rem 0.55rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 1rem;
+  }
+
+  .timeline::before {
+    left: 5px;
+  }
+
+  .timeline-marker {
+    left: -1rem;
+    width: 24px;
+    height: 24px;
+  }
+
+  .timeline-card {
+    padding: 1.25rem;
+  }
 }

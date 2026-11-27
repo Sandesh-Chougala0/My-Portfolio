@@ -1,122 +1,118 @@
-/* ==========================================================================
-   Certifications Section Styles
-   ========================================================================== */
-
 .certifications-section {
-  position: relative;
-  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.4) 50%, transparent 100%);
+  background: transparent;
 }
 
 .certifications-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
 .cert-card {
-  padding: 2rem;
   background: var(--bg-card);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(16px);
-  transition: all var(--transition-normal);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .cert-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--cyan-light);
-  box-shadow: var(--shadow-lg), var(--glow-cyan);
-  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-sm);
 }
 
-.cert-badge-ribbon {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--cyan-light);
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-full);
-}
-
-.cert-icon-box {
-  width: 50px;
-  height: 50px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-glass);
+.cert-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 1.25rem;
-  color: var(--cyan);
-  transition: transform var(--transition-fast);
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.cert-card:hover .cert-icon-box {
-  transform: scale(1.1);
+.cert-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-muted);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.cert-year {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .cert-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
   line-height: 1.35;
 }
 
 .cert-issuer {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--primary-light);
-  margin-bottom: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
 }
 
 .cert-desc {
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   flex: 1;
 }
 
 .cert-tags {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
-.cert-tag-pill {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-glass);
+.cert-tag {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text-muted);
 }
 
-.cert-verify-link {
+.cert-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--cyan);
+  gap: 0.4rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--accent);
   text-decoration: none;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-glass);
-  transition: color var(--transition-fast);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  transition: color var(--transition);
 }
 
-.cert-verify-link:hover {
-  color: #ffffff;
+.cert-link:hover {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 640px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
 }

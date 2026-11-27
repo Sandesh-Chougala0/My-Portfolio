@@ -11,20 +11,10 @@ import Footer from './components/Footer';
 function App() {
   return (
     <>
-      {/* Ambient Animated Light Orbs in Background */}
-      <div className="ambient-glow-container" aria-hidden="true">
-        <div className="ambient-orb orb-1"></div>
-        <div className="ambient-orb orb-2"></div>
-        <div className="ambient-orb orb-3"></div>
-      </div>
-
-      {/* Cyber Subtle Grid Texture */}
-      <div className="grid-overlay" aria-hidden="true"></div>
-
-      {/* Main Page Layout */}
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <div className="app-wrapper">
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <About />
           <Skills />

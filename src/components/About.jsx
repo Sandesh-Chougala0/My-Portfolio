@@ -1,157 +1,80 @@
-import { 
-  CheckCircle2, 
-  MapPin, 
-  GraduationCap, 
-  Briefcase, 
-  Code, 
-  Compass, 
-  Sparkles,
-  Award
-} from 'lucide-react';
+import { GraduationCap, Building2, Code2, Briefcase, Check } from 'lucide-react';
 import './About.css';
 
+const facts = [
+  { icon: GraduationCap, label: 'Education', value: 'B.Tech · AI & Data Science' },
+  { icon: Building2, label: 'University', value: 'VTU Belagavi · Main Campus' },
+  { icon: Code2, label: 'Focus', value: 'Full-stack web development' },
+  { icon: Briefcase, label: 'Status', value: 'Open to work / internships' },
+];
+
+const pillars = [
+  {
+    title: 'Full-Stack Engineering',
+    desc: 'Building scalable web applications from responsive frontends to structured backends and databases.',
+  },
+  {
+    title: 'AI & Data Fundamentals',
+    desc: 'Applying Python, data handling and machine-learning concepts to build smarter, data-driven features.',
+  },
+  {
+    title: 'Performance & Accessibility',
+    desc: 'Prioritising fast load times, clean modular code, semantic markup and usable interfaces on every device.',
+  },
+];
+
 const About = () => {
-  const stats = [
-    { number: '10+', label: 'Projects Completed', color: 'gradient-text' },
-    { number: '3+', label: 'Certifications Earned', color: 'gradient-text-cyan' },
-    { number: '2', label: 'Hackathons Joined', color: 'gradient-text' },
-    { number: '3.8', label: 'Academic GPA', color: 'gradient-text-cyan' }
-  ];
-
-  const pillars = [
-    {
-      title: 'Full-Stack Engineering',
-      desc: 'Building scalable web applications from responsive frontends to structured backends and databases.'
-    },
-    {
-      title: 'Performance & Optimization',
-      desc: 'Obsessed with fast load speeds, clean modular code, minimal re-renders, and responsive layouts.'
-    },
-    {
-      title: 'Problem-Solving & Data Structures',
-      desc: 'Applying computational thinking and algorithmic problem-solving to design efficient solutions.'
-    }
-  ];
-
   return (
     <section id="about" className="about-section section-py">
       <div className="container">
-        {/* Section Header */}
         <div className="section-header">
-          <span className="section-tag">
-            <Compass size={14} />
-            01 // About Me
-          </span>
-          <h2 className="section-title">
-            Passionate about transforming ideas into <span className="gradient-text">reality</span>.
-          </h2>
+          <span className="section-tag">01 / About</span>
+          <h2 className="section-title">A little about me</h2>
           <p className="section-subtitle">
-            A developer who bridges engineering rigor with human-centric interfaces.
+            Engineering student and developer who pairs solid fundamentals with practical, user-focused building.
           </p>
-          <div className="title-underline"></div>
         </div>
 
-        {/* 2-Column Content */}
         <div className="about-grid">
-          {/* Left: Bio Narrative */}
           <div className="about-narrative">
             <p className="about-paragraph">
-              Hello! I&apos;m <strong style={{ color: '#ffffff' }}>Sandesh Chougala</strong>, a Computer Science student and software developer with a deep enthusiasm for the web. My journey began with an insatiable curiosity about how software powers our daily lives, which quickly evolved into building full-featured web applications.
+              I’m <strong>Sandesh Chougala</strong>, a full-stack developer with a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> from Visvesvaraya Technological University, Belagavi — Main Campus. My interest in software began with how systems solve everyday problems, and grew into building complete web applications.
             </p>
 
             <p className="about-paragraph">
-              I specialize in the modern JavaScript &amp; React ecosystem. Whether it&apos;s crafting silky smooth user interfaces with custom CSS and component architecture, or architecting backend services and REST APIs, I take pride in writing clean, readable, and robust code.
+              I work mainly in the JavaScript and React ecosystem, and I’m comfortable moving across the stack — from accessible, component-based interfaces to REST APIs and relational or document databases. I care about readable code, sensible architecture, and interfaces that feel effortless to use.
             </p>
 
-            <div className="about-highlight-box">
-              <div className="about-highlight-title">
-                <Sparkles size={18} style={{ color: '#818cf8' }} />
-                <span>My Goal</span>
-              </div>
-              <p className="about-highlight-text">
-                To collaborate with visionary teams, contribute to impactful software products, and continuously level up my skills across full-stack engineering and cloud architecture.
-              </p>
-            </div>
-
-            {/* Quick Facts List */}
-            <div className="about-facts-list">
-              <div className="fact-item">
-                <div className="fact-icon-wrap">
-                  <GraduationCap size={20} />
-                </div>
-                <div>
-                  <span className="fact-label">Education</span>
-                  <span className="fact-value">B.E. in Computer Science</span>
-                </div>
-              </div>
-
-              <div className="fact-item">
-                <div className="fact-icon-wrap">
-                  <MapPin size={20} />
-                </div>
-                <div>
-                  <span className="fact-label">Location</span>
-                  <span className="fact-value">Belagavi, India</span>
-                </div>
-              </div>
-
-              <div className="fact-item">
-                <div className="fact-icon-wrap">
-                  <Briefcase size={20} />
-                </div>
-                <div>
-                  <span className="fact-label">Status</span>
-                  <span className="fact-value">Open to Work / Intern</span>
-                </div>
-              </div>
-
-              <div className="fact-item">
-                <div className="fact-icon-wrap">
-                  <Code size={20} />
-                </div>
-                <div>
-                  <span className="fact-label">Primary Stack</span>
-                  <span className="fact-value">React, JS, Node, SQL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Metrics & Engineering Pillars */}
-          <div className="about-stats-column">
-            {/* Stat Counters */}
-            <div className="stats-grid">
-              {stats.map((item, idx) => (
-                <div key={idx} className="glass-card stat-card glass-card-hover">
-                  <span className={`stat-number ${item.color}`}>{item.number}</span>
-                  <span className="stat-label">{item.label}</span>
+            <div className="about-facts" aria-label="At a glance">
+              {facts.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="fact-item">
+                  <div className="fact-icon">
+                    <Icon size={18} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="fact-label">{label}</span>
+                    <span className="fact-value">{value}</span>
+                  </div>
                 </div>
               ))}
             </div>
+          </div>
 
-            {/* Pillars */}
-            <div className="values-container">
-              <h3 className="values-heading">
-                <Award size={18} style={{ color: '#06b6d4' }} />
-                <span>What I Bring to the Table</span>
-              </h3>
-              <div className="values-list">
-                {pillars.map((pillar, idx) => (
-                  <div key={idx} className="value-pill">
-                    <CheckCircle2 size={18} className="value-pill-icon" />
-                    <div>
-                      <strong style={{ color: '#ffffff', display: 'block', fontSize: '0.925rem' }}>
-                        {pillar.title}
-                      </strong>
-                      <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-                        {pillar.desc}
-                      </span>
-                    </div>
+          <div className="about-pillars">
+            <h3 className="pillars-heading">Core Strengths</h3>
+            <ul className="pillars-list">
+              {pillars.map((pillar) => (
+                <li key={pillar.title} className="pillar-item">
+                  <div className="pillar-icon">
+                    <Check size={16} aria-hidden="true" />
                   </div>
-                ))}
-              </div>
-            </div>
-
+                  <div>
+                    <strong className="pillar-title">{pillar.title}</strong>
+                    <p className="pillar-desc">{pillar.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

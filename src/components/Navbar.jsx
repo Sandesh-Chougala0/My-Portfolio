@@ -19,7 +19,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
 
       const scrollPosition = window.scrollY + 180;
 
@@ -49,14 +49,11 @@ const Navbar = () => {
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container nav-container">
         <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="nav-logo">
-          <span className="nav-logo-tag">&lt;</span>
-          <span>Sandesh</span>
-          <span className="nav-logo-dot"></span>
-          <span className="nav-logo-tag">/&gt;</span>
+          <span className="nav-logo-mark" aria-hidden="true">SC</span>
+          <span className="nav-logo-name">Sandesh Chougala</span>
         </a>
 
-        {/* Desktop Nav */}
-        <nav>
+        <nav className="nav-links-wrapper">
           <ul className="nav-links">
             {navItems.map((item) => (
               <li key={item.id}>
@@ -70,31 +67,28 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+
+          <div className="nav-cta">
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, 'contact')}
+              className="btn btn-primary nav-btn"
+            >
+              <span>Let’s Talk</span>
+              <ArrowUpRight size={16} />
+            </a>
+
+            <button
+              className="nav-toggle"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </nav>
-
-        {/* Action Button */}
-        <div className="nav-cta">
-          <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, 'contact')}
-            className="btn btn-primary nav-btn"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight size={16} />
-          </a>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="nav-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
       <div className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}>
         <ul className="mobile-links">
           {navItems.map((item) => (

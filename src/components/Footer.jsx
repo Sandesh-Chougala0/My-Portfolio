@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import './Footer.css';
 
 const Footer = () => {
@@ -10,21 +10,18 @@ const Footer = () => {
     <footer className="footer-section">
       <div className="container">
         <div className="footer-grid">
-          {/* Brand */}
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
-              <span style={{ color: 'var(--cyan)' }}>&lt;</span>
-              <span>Sandesh</span>
-              <span style={{ color: 'var(--cyan)' }}>/&gt;</span>
+              <span className="footer-logo-mark" aria-hidden="true">SC</span>
+              <span>Sandesh Chougala</span>
             </a>
             <p className="footer-bio">
-              Software developer &amp; Computer Science student enthusiastic about crafting high-performance, beautiful web applications.
+              Full-stack developer with a B.Tech in AI &amp; Data Science, focused on building reliable, accessible web applications.
             </p>
           </div>
 
-          {/* Nav Links */}
-          <div>
-            <ul className="footer-links-list">
+          <nav className="footer-nav">
+            <ul className="footer-links">
               <li><a href="#home" className="footer-link">Home</a></li>
               <li><a href="#about" className="footer-link">About</a></li>
               <li><a href="#skills" className="footer-link">Skills</a></li>
@@ -33,10 +30,9 @@ const Footer = () => {
               <li><a href="#certifications" className="footer-link">Certifications</a></li>
               <li><a href="#contact" className="footer-link">Contact</a></li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Socials & Back to Top */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="footer-socials">
             <a 
               href="https://github.com/Sandesh-Chougala0" 
               target="_blank" 
@@ -66,25 +62,17 @@ const Footer = () => {
             <button 
               type="button" 
               onClick={scrollToTop} 
-              className="back-to-top-btn"
+              className="back-to-top"
               title="Scroll to top"
             >
-              <span>Top</span>
               <ArrowUp size={14} />
             </button>
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="footer-bottom">
-          <div>
-            © {new Date().getFullYear()} Sandesh Chougala. All rights reserved.
-          </div>
-
-          <div className="footer-tech-note">
-            <span>Built with React &amp; Custom Pure CSS</span>
-            <Sparkles size={14} style={{ color: 'var(--cyan-light)' }} />
-          </div>
+          <p>© {new Date().getFullYear()} Sandesh Chougala. All rights reserved.</p>
+          <p className="footer-tech-note">Built with React & Custom CSS</p>
         </div>
       </div>
     </footer>
