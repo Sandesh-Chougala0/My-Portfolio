@@ -2,6 +2,8 @@
 
 A clean, recruiter-friendly personal portfolio with a fully Minecraft-inspired interface: a bottom hotbar, player profile hero, inventory-style skills, crafting-table projects, quest-log experience and achievement cards. It stays fast, accessible and easy to scan.
 
+Link : https://sandesh-chougala.netlify.app/
+
 ## Overview
 
 This is a single-page React + Vite site. All content is stored locally in component files — there is no CMS, database or backend. The theme is driven entirely by CSS custom properties, so it can be restyled without touching markup.
