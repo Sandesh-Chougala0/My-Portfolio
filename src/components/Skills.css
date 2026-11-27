@@ -26,8 +26,6 @@
 .rarity-uncommon { --rarity: #8bd150; }
 .rarity-rare { --rarity: #7db0ff; }
 .rarity-diamond { --rarity: #5ad9d0; }
-.rarity-epic { --rarity: #c89bf5; }
-.rarity-gold { --rarity: #f5c542; }
 .rarity-stone { --rarity: #aeb8bd; }
 
 .skill-group-header {

@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight, Home, UserRound, Pickaxe, Boxes, ScrollText, Trophy, Mail } from 'lucide-react';
+import {
+  Sun, Moon, Home, UserRound, Pickaxe, Boxes, ScrollText, Trophy, Mail,
+} from 'lucide-react';
+import CreeperMark from './CreeperMark';
 import './Navbar.css';
 
 const navItems = [
@@ -12,69 +15,65 @@ const navItems = [
   { id: 'contact', label: 'Trade', icon: Mail },
 ];
 
+const getInitialTheme = () => {
+  try {
+    return localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+};
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [theme, setTheme] = useState(getInitialTheme);
 
-  const goToSection = useCallback((id) => {
-    setMobileMenuOpen(false);
-    // Restore scrolling before navigating so menu links work while the menu is open.
-    document.body.style.overflow = '';
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'light' ? '#f1f4ea' : '#14181b',
+    );
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Storage may be unavailable — the toggle still works for this session.
     }
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const scrollPosition = window.scrollY + 180;
+      const scrollPosition = window.scrollY + window.innerHeight * 0.45;
+      let current = navItems[0].id;
 
-      for (let i = navItems.length - 1; i >= 0; i -= 1) {
+      for (let i = 0; i < navItems.length; i += 1) {
         const section = document.getElementById(navItems[i].id);
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navItems[i].id);
-          break;
+          current = navItems[i].id;
         }
       }
+
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 901px)');
-    const handleChange = (event) => {
-      if (event.matches) {
-        setMobileMenuOpen(false);
-      }
-    };
-
-    media.addEventListener('change', handleChange);
-    return () => media.removeEventListener('change', handleChange);
+  const goToSection = useCallback((id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
-        return;
-      }
-
-      const target = event.target;
-      if (target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) {
         return;
       }
 
@@ -99,14 +98,30 @@ const Navbar = () => {
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container nav-container">
           <a href="#home" onClick={(event) => handleNavClick(event, 'home')} className="nav-logo">
-            <span className="nav-logo-mark" aria-hidden="true">SC</span>
+            <span className="nav-logo-mark"><CreeperMark /></span>
             <span className="nav-logo-text">
               <span className="nav-logo-name">Sandesh Chougala</span>
               <span className="nav-logo-world">WORLD: PORTFOLIO_01</span>
             </span>
           </a>
 
-          <nav className="hotbar" aria-label="Portfolio sections">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-pressed={theme === 'light'}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+            <span className="theme-toggle-label">{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+          </button>
+        </div>
+      </header>
+
+      <nav className="hotbar-dock" aria-label="Portfolio sections">
+        <div className="container hotbar-dock-inner">
+          <div className="hotbar">
             {navItems.map((item, index) => (
               <a
                 key={item.id}
@@ -119,71 +134,11 @@ const Navbar = () => {
               >
                 <span className="hotbar-key" aria-hidden="true">{index + 1}</span>
                 <item.icon size={20} aria-hidden="true" />
-                <span className="hotbar-label" aria-hidden="true">{item.label}</span>
               </a>
             ))}
-          </nav>
-
-          <button
-            type="button"
-            className="nav-toggle"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            <Menu size={22} />
-          </button>
-        </div>
-      </header>
-
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}
-        aria-hidden={!mobileMenuOpen}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            setMobileMenuOpen(false);
-          }
-        }}
-      >
-        <div className="mobile-menu-panel">
-          <div className="mobile-menu-top">
-            <p className="mobile-menu-title">SELECT DESTINATION</p>
-            <button
-              type="button"
-              className="mobile-menu-close"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close menu"
-            >
-              <X size={20} />
-            </button>
           </div>
-
-          <ul className="mobile-links">
-            {navItems.map((item, index) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  onClick={(event) => handleNavClick(event, item.id)}
-                  className={`mobile-link ${activeSection === item.id ? 'active' : ''}`}
-                >
-                  <span className="mobile-link-key">{index + 1}</span>
-                  <item.icon size={18} aria-hidden="true" />
-                  <span>{item.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#contact"
-            onClick={(event) => handleNavClick(event, 'contact')}
-            className="btn btn-primary mobile-cta"
-          >
-            <span>OPEN TRADE</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
         </div>
-      </div>
+      </nav>
     </>
   );
 };

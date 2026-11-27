@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#14181b" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {}
+    </script>
     <meta name="description" content="Portfolio of Sandesh Chougala — full-stack developer with a Diploma in CSE (Government Polytechnic Mudhol, 2023–26) and B.Tech in AI & Data Science at VTU Belagavi (2026–29)." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sandesh Chougala | Full-Stack Developer" />

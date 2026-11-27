@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, FileText, ArrowRight, Heart, GraduationCap, Pickaxe, MapPin } from 'lucide-react';
 import profileImage from '../assets/profile-optimized.jpg';
+import CreeperMark from './CreeperMark';
 import './Hero.css';
 
 const quickSlots = [
@@ -16,7 +17,7 @@ const Hero = () => {
         <div className="hero-grid">
           <div className="hero-content">
             <div className="player-nameplate">
-              <span className="nameplate-avatar" aria-hidden="true">SC</span>
+              <span className="nameplate-avatar"><CreeperMark /></span>
               <div className="nameplate-text">
                 <span className="nameplate-label">PLAYER</span>
                 <h1 className="hero-title">Sandesh Chougala</h1>

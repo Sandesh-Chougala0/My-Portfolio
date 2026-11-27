@@ -1,4 +1,4 @@
-import { Code2, Server, Database, BrainCircuit, Cpu, GitBranch } from 'lucide-react';
+import { Code2, Server, Database, GitBranch } from 'lucide-react';
 import './Skills.css';
 
 const skillGroups = [
@@ -30,26 +30,6 @@ const skillGroups = [
     skills: [
       { name: 'PostgreSQL', desc: 'Relational design, queries, indexing and transactions' },
       { name: 'MongoDB', desc: 'Document modelling, aggregation pipelines and data relationships' },
-    ],
-  },
-  {
-    category: 'AI & Data Science',
-    rarity: 'epic',
-    icon: BrainCircuit,
-    skills: [
-      { name: 'Python', desc: 'Data handling, scripting and rapid prototyping' },
-      { name: 'Machine Learning', desc: 'Supervised learning, model evaluation and practical AI integration' },
-      { name: 'Data Tools', desc: 'NumPy, Pandas and data visualisation fundamentals' },
-    ],
-  },
-  {
-    category: 'CS Fundamentals',
-    rarity: 'gold',
-    icon: Cpu,
-    skills: [
-      { name: 'Data Structures & Algorithms', desc: 'Arrays, trees, graphs and complexity analysis' },
-      { name: 'Operating Systems', desc: 'Processes, memory management and concurrency' },
-      { name: 'C / C++', desc: 'Pointers, memory management and the STL' },
     ],
   },
   {

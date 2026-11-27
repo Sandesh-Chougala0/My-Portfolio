@@ -20,6 +20,10 @@
   --epic: #c89bf5;
   --redstone: #f07b6b;
 
+  --nav-bg: rgba(16, 20, 22, 0.94);
+  --dock-bg: rgba(16, 20, 22, 0.96);
+  --footer-bg: #171b18;
+
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
   --font-ui: 'Pixelify Sans', 'Courier New', monospace;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -30,6 +34,43 @@
   --transition: 0.14s ease;
 }
 
+/* Light theme — same blocky Minecraft styling, daylight palette */
+[data-theme='light'] {
+  /* Warm daylight stone / grass palette */
+  --bg: #f1f4ea;
+  --bg-elevated: #e4ebdc;
+  --bg-card: #fbfcf7;
+  --bg-inset: #e9eee2;
+
+  --border: #9fae94;
+  --border-hover: #6f8a5e;
+
+  --text-primary: #172014;
+  --text-secondary: #405038;
+  --text-muted: #505e48;
+
+  --grass: #356b1d;
+  --grass-dark: #2f5f1a;
+  --dirt: #7a5a36;
+  --stone: #89968c;
+  --gold: #76530a;
+  --diamond: #14655f;
+  --epic: #7240ad;
+  --redstone: #9f3528;
+
+  --nav-bg: rgba(251, 252, 247, 0.96);
+  --dock-bg: rgba(251, 252, 247, 0.97);
+  --footer-bg: #dce5d2;
+
+  --block-shadow: 4px 4px 0 rgba(30, 45, 25, 0.22);
+  --block-shadow-hover: 6px 6px 0 rgba(30, 45, 25, 0.22);
+}
+
+[data-theme='light'] .rarity-uncommon { --rarity: #356b1d; }
+[data-theme='light'] .rarity-rare { --rarity: #2a63a8; }
+[data-theme='light'] .rarity-diamond { --rarity: #14655f; }
+[data-theme='light'] .rarity-stone { --rarity: #505e48; }
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -39,6 +80,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  scroll-padding-bottom: 96px;
   -webkit-font-smoothing: none;
 }
 
@@ -105,6 +147,8 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* Clearance for the fixed bottom hotbar */
+  padding-bottom: 84px;
 }
 
 .container {
