@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Clock } from 'lucide-react';
 import './Contact.css';
 
-const EMAIL = 'sandeshchougala205@gmail.com';
+const EMAIL = 'sandeshchougala.vtu@gmail.com';
 
 const Contact = () => {
   const [formData, setFormData] = useState({

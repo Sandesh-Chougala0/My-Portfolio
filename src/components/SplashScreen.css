@@ -1,0 +1,297 @@
+/* Minecraft-style loading screen shown on first paint. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  background: linear-gradient(180deg, #5aa7e6 0%, #8ec9f2 55%, #c5e8fb 100%);
+  transition: opacity 0.28s ease;
+}
+
+.splash--exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splash-sun {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 56px;
+  height: 56px;
+  background: #fff2a1;
+  box-shadow:
+    0 0 0 8px rgba(255, 240, 150, 0.35),
+    8px 8px 0 rgba(255, 221, 94, 0.55);
+}
+
+.splash-cloud {
+  --cloud-scale: 1;
+  position: absolute;
+  top: 16%;
+  left: 0;
+  width: 72px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    18px -18px 0 rgba(255, 255, 255, 0.92),
+    36px -18px 0 rgba(255, 255, 255, 0.92),
+    54px 0 0 rgba(255, 255, 255, 0.92),
+    -18px 18px 0 rgba(255, 255, 255, 0.92),
+    0 18px 0 rgba(255, 255, 255, 0.92),
+    18px 18px 0 rgba(255, 255, 255, 0.92),
+    36px 18px 0 rgba(255, 255, 255, 0.92);
+  animation: splash-drift 48s linear infinite;
+}
+
+.splash-cloud--two {
+  --cloud-scale: 0.7;
+  top: 31%;
+  animation-duration: 68s;
+  animation-delay: -22s;
+  opacity: 0.75;
+}
+
+.splash-hill {
+  position: absolute;
+  bottom: 21%;
+  left: -5%;
+  width: 110%;
+  height: 30%;
+  background: linear-gradient(180deg, #72b93f 0 18%, #4d8d2c 18% 100%);
+  image-rendering: pixelated;
+}
+
+.splash-hill--back {
+  background: linear-gradient(180deg, #86c65a 0 16%, #5d9b3a 16% 100%);
+  opacity: 0.85;
+  clip-path: polygon(
+    0 100%, 0 62%, 9% 62%, 9% 44%, 19% 44%, 19% 28%, 30% 28%, 30% 44%,
+    41% 44%, 41% 60%, 53% 60%, 53% 36%, 64% 36%, 64% 50%, 76% 50%,
+    76% 63%, 100% 63%, 100% 100%
+  );
+}
+
+.splash-hill--front {
+  height: 24%;
+  clip-path: polygon(
+    0 100%, 0 70%, 12% 70%, 12% 50%, 24% 50%, 24% 66%, 37% 66%, 37% 40%,
+    50% 40%, 50% 58%, 63% 58%, 63% 46%, 76% 46%, 76% 68%, 100% 68%, 100% 100%
+  );
+}
+
+.splash-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 32px),
+    repeating-linear-gradient(0deg, #8a6543 0 16px, #7c5838 16px 32px);
+}
+
+.splash-ground::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, #74bd41 0 16px, #62a935 16px 32px);
+  box-shadow: 0 16px 0 #4e8529;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  width: min(560px, 90vw);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.splash-creeper {
+  width: 76px;
+  height: 76px;
+  padding: 8px;
+  background: rgba(16, 20, 22, 0.75);
+  border: 4px solid #5b666d;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+  animation: splash-bob 1.6s steps(2, end) infinite;
+}
+
+.splash-creeper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: clamp(1.05rem, 4.4vw, 2.35rem);
+  line-height: 1.45;
+  color: #14181b;
+}
+
+.splash-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #14181b;
+}
+
+.splash-loader {
+  width: min(420px, 100%);
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+  background: rgba(16, 20, 22, 0.86);
+  border: 4px solid #5b666d;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.4);
+}
+
+.splash-loader-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.splash-loader-header span:last-child {
+  color: #8bd150;
+}
+
+.splash-mining {
+  position: relative;
+  padding: 2px;
+  background: #0a0d0e;
+  border: 2px solid #74838b;
+}
+
+.splash-blocks {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.splash-block {
+  height: 20px;
+  background: #21272b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.splash-block.is-filled {
+  animation: splash-block-pop 0.12s steps(2, end);
+}
+
+.splash-block--dirt.is-filled {
+  background: #8a6543;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.28);
+}
+
+.splash-block--grass.is-filled {
+  background: #74bd41;
+  box-shadow: inset 0 -5px 0 #4e8529;
+}
+
+.splash-block--diamond.is-filled {
+  background: #5ad9d0;
+  box-shadow: inset 0 -5px 0 #2b8f88;
+}
+
+.splash-pickaxe {
+  position: absolute;
+  top: -14px;
+  transform: translateX(-50%);
+  color: #f5c542;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+  animation: splash-mine 0.35s steps(2, end) infinite;
+}
+
+.splash-chunk-info {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: #cbd5cd;
+}
+
+.splash-skip {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  line-height: 1.6;
+  color: #14181b;
+  background: transparent;
+  border: 0;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.splash-skip:hover {
+  color: #2f5f1a;
+}
+
+@keyframes splash-drift {
+  from { transform: translateX(-15vw) scale(var(--cloud-scale)); }
+  to { transform: translateX(115vw) scale(var(--cloud-scale)); }
+}
+
+@keyframes splash-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes splash-block-pop {
+  from { transform: translateY(-6px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes splash-mine {
+  0%, 100% { transform: translateX(-50%) rotate(-25deg); }
+  50% { transform: translateX(-50%) rotate(20deg); }
+}
+
+@media (max-width: 480px) {
+  .splash-content {
+    gap: 0.9rem;
+  }
+
+  .splash-creeper {
+    width: 60px;
+    height: 60px;
+  }
+
+  .splash-sun {
+    width: 40px;
+    height: 40px;
+  }
+
+  .splash-loader-header {
+    font-size: 0.55rem;
+  }
+
+  .splash-skip {
+    font-size: 0.48rem;
+  }
+}

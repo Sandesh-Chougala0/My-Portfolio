@@ -80,7 +80,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
-  scroll-padding-bottom: 96px;
+  scroll-padding-bottom: 110px;
   -webkit-font-smoothing: none;
 }
 
@@ -148,7 +148,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   /* Clearance for the fixed bottom hotbar */
-  padding-bottom: 84px;
+  padding-bottom: 104px;
 }
 
 .container {

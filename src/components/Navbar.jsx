@@ -101,7 +101,7 @@ const Navbar = () => {
             <span className="nav-logo-mark"><CreeperMark /></span>
             <span className="nav-logo-text">
               <span className="nav-logo-name">Sandesh Chougala</span>
-              <span className="nav-logo-world">WORLD: PORTFOLIO_01</span>
+              <span className="nav-logo-world">WORLD: My_PORTFOLIO</span>
             </span>
           </a>
 

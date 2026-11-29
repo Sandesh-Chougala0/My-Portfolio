@@ -1,3 +1,5 @@
+import { useCallback, useState } from 'react';
+import SplashScreen from './components/SplashScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,10 +11,14 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const finishSplash = useCallback(() => setShowSplash(false), []);
+
   return (
     <>
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <div className="app-wrapper">
+      {showSplash && <SplashScreen onFinish={finishSplash} />}
+      <div className="app-wrapper" aria-hidden={showSplash || undefined}>
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
         <main id="main-content">
           <Hero />
