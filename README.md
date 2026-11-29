@@ -2,7 +2,7 @@
 
 A clean, recruiter-friendly personal portfolio with a fully Minecraft-inspired interface: a bottom hotbar, player profile hero, inventory-style skills, crafting-table projects, quest-log experience and achievement cards. It stays fast, accessible and easy to scan.
 
-Link : https://sandesh-chougala.netlify.app/
+Link : https://sandesh-chougala.vercel.app/
 
 ## Overview
 
